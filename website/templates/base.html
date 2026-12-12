@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Iris Explorer{% endblock %} · DAB111</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="{{ url_for('data') }}">Iris Explorer <span>DAB111 PROJECT</span></a>
+      <nav aria-label="Main navigation">
+        <a href="{{ url_for('data') }}" {% if request.endpoint == 'data' %}aria-current="page"{% endif %}>Data</a>
+        <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer>Data: R. A. Fisher · UCI Machine Learning Repository · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</body>
+</html>

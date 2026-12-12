@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Data{% endblock %}
+{% block content %}
+<p class="eyebrow">THE IRIS COLLECTION</p>
+<h1>Small flowers.<br>A classic dataset.</h1>
+<p class="intro">Explore flower measurements across three iris species. All measurements are in centimetres.</p>
+<div class="facts" aria-label="Dataset summary">
+  <div><strong>{{ total }}</strong><span>observations</span></div>
+  <div><strong>3</strong><span>species</span></div>
+  <div><strong>5</strong><span>source variables</span></div>
+</div>
+<section class="panel" aria-labelledby="records-title">
+  <h2 id="records-title">Browse the records</h2>
+  <form action="{{ url_for('data') }}" method="get">
+    <div class="search-field">
+      <label for="species">Search by species</label>
+      <input id="species" name="species" value="{{ query }}" placeholder="Try setosa or virginica" aria-describedby="search-help">
+      <small id="search-help">Enter all or part of a species name. Search ignores letter case.</small>
+    </div>
+    <button type="submit">Search</button>
+    <a class="reset" href="{{ url_for('data') }}">View all</a>
+  </form>
+  <p class="result-count">Showing {{ rows|length }} of {{ total }} records{% if query %} for “{{ query }}”{% endif %}.</p>
+  {% if rows %}
+  <div class="table-wrap" role="region" aria-label="Iris records" tabindex="0">
+    <table>
+      <caption>Iris observations — measurements in cm</caption>
+      <thead><tr><th scope="col">ID</th><th scope="col">Sepal length</th><th scope="col">Sepal width</th><th scope="col">Petal length</th><th scope="col">Petal width</th><th scope="col">Species</th></tr></thead>
+      <tbody>{% for row in rows %}<tr>
+        <td>{{ row.id }}</td><td>{{ '%.1f'|format(row.sepal_length) }}</td><td>{{ '%.1f'|format(row.sepal_width) }}</td><td>{{ '%.1f'|format(row.petal_length) }}</td><td>{{ '%.1f'|format(row.petal_width) }}</td><td><span class="species">{{ row.species }}</span></td>
+      </tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% else %}<div class="empty"><h3>No matching records</h3><p>Try setosa, versicolor, or virginica, or choose View all.</p></div>{% endif %}
+</section>
+{% endblock %}
