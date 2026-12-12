@@ -1,0 +1,13 @@
+{
+  "dataset": "Iris",
+  "creator": "R. A. Fisher",
+  "citation": "Fisher, R. (1936). Iris [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C56C76.",
+  "source_page": "https://archive.ics.uci.edu/dataset/53/iris",
+  "download_url": "https://archive.ics.uci.edu/static/public/53/iris.zip",
+  "archive_member": "iris.data",
+  "retrieved_date": "2026-11-03",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "sha256": "6f608b71a7317216319b4d27b4d9bc84e6abd734eda7872b71a458569e2656c0",
+  "changes": "Source bytes retained. Prepared CSV adds headers and omits blank lines; database adds a row ID. No measurement changes."
+}
